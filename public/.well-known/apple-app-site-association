@@ -3,12 +3,13 @@
     "details": [
       {
         "appIDs": [
-          "A1B2C3D4E5.com.codedude.spendWise"
+          "W875Z5BRMA.com.zyntra.spendwise"
         ],
         "components": [
           {
             "/": "/invite/*"
             "/": "/open/*"
+            "/": "/reset-password*"
           },
         ]
       }
