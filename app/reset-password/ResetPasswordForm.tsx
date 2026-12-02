@@ -6,7 +6,9 @@ import { KeyRound } from "lucide-react";
 import { PasswordFields } from "@/app/reset-password/PasswordFields";
 import { useEffect, useRef, useState, SubmitEvent } from "react";
 import { passwordResetSupabase } from "@/lib/supabase/password-reset-client";
-import {ResetPasswordInvalid} from "@/app/reset-password/ResetPasswordInvalid";
+import { ResetPasswordInvalid } from "@/app/reset-password/ResetPasswordInvalid";
+import { ResetPasswordLoading } from "@/app/reset-password/ResetPasswordLoading";
+import { ResetPasswordSuccess } from "@/app/reset-password/ResetPasswordSuccess";
 
 type View = "loading" | "form" | "done" | "invalid";
 
@@ -29,7 +31,6 @@ export default function ResetPasswordForm({
   const [busy, setBusy] = useState(false);
 
   const verified = useRef(false);
-  const tokenRead = useRef(false);
 
   useEffect(() => {
     window.history.replaceState({}, "", window.location.pathname);
@@ -154,7 +155,8 @@ export default function ResetPasswordForm({
       />
 
       <div className={"px-4"}>
-        {view === "loading" && <div>Loading...</div>}
+
+        {view === "loading" && <ResetPasswordLoading/>}
         {view === "invalid" && <ResetPasswordInvalid/>}
         {view === "form" && (
           <PasswordFields
@@ -167,7 +169,7 @@ export default function ResetPasswordForm({
             onSubmit={onSubmit}
           />
         )}
-        {view === "done" && <div>Done!</div>}
+        {view === "done" && <ResetPasswordSuccess message={doneMessage}/>}
       </div>
     </PageShell>
   );
