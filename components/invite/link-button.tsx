@@ -8,7 +8,7 @@ export default function LinkButton({ code }: { code: string }) {
   const { openSpendWise } = useOpenApp({
     appleStoreUrl: AppUtil.appleStoreUrl,
     androidPlayUrl: AppUtil.androidPlayUrl,
-    appUrl: `${AppUtil.baseUrl}/invite/${code}`,
+    appUrl: `${AppUtil.baseUrl}/invite?token=${code}`,
   });
 
   return (
