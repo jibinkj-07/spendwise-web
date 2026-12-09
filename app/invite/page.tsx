@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Link2, Play, ShoppingBag, Smartphone, UsersRound } from "lucide-react";
+import { Play, ShoppingBag, Smartphone, UsersRound } from "lucide-react";
 import { AppUtil } from "@/lib/app_util";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import PageShell from "@/components/legal/page-shell";
 import PageHeader from "@/components/legal/page-header";
-import useOpenApp from "@/lib/use-open-app";
 import LinkButton from "@/components/invite/link-button";
 
 export const metadata: Metadata = {
@@ -16,28 +15,37 @@ export const metadata: Metadata = {
 };
 
 export default async function InvitePage({
-  params,
-}: PageProps<"/invite/[code]">) {
-  const { code } = await params;
-  const shownCode = decodeURIComponent(code).slice(0, 32);
+  searchParams,
+}: {
+  searchParams: Promise<{
+    token?: string;
+  }>;
+}) {
+  const params = await searchParams;
+  const token = params.token;
+  const shownCode = decodeURIComponent(token || "").slice(0, 32);
 
   return (
     <PageShell>
-      <PageHeader
-        icon={UsersRound}
-        eyebrow="Workspace invite"
-        chipClassName="bg-violet-200 text-violet-950"
-        title={
-          <>
-            You’ve been invited to
-            <br />
-            <span className="text-primary">join a workspace</span>
-          </>
-        }
-        description={`Open this link on your phone with ${AppUtil.appName} installed and you’ll join automatically with the role you were given.`}
-      >
-        <LinkButton code={shownCode} />
-      </PageHeader>
+      {token ? (
+        <PageHeader
+          icon={UsersRound}
+          eyebrow="Workspace invite"
+          chipClassName="bg-violet-200 text-violet-950"
+          title={
+            <>
+              You’ve been invited to
+              <br />
+              <span className="text-primary">join a workspace</span>
+            </>
+          }
+          description={`Open this link on your phone with ${AppUtil.appName} installed and you’ll join automatically with the role you were given.`}
+        >
+          <LinkButton code={shownCode} />
+        </PageHeader>
+      ) : (
+        <Error />
+      )}
 
       <section className="px-4">
         <div className="grid gap-2 md:grid-cols-2">
@@ -45,8 +53,10 @@ export default async function InvitePage({
             <Smartphone className="size-6" aria-hidden="true" />
             <h2 className="text-2xl font-medium">Already have the app?</h2>
             <p className="text-gray-700 leading-7">
-                Tap the <span className={"font-medium"}>Open in {AppUtil.appName}</span> button again from your phone. It should open{" "}
-              {AppUtil.appName} straight to this workspace.
+              Tap the{" "}
+              <span className={"font-medium"}>Open in {AppUtil.appName}</span>{" "}
+              button again from your phone. It should open {AppUtil.appName}{" "}
+              straight to this workspace.
             </p>
           </div>
 
@@ -94,4 +104,22 @@ export default async function InvitePage({
       </section>
     </PageShell>
   );
+}
+
+function Error() {
+    return (
+        <PageHeader
+            icon={UsersRound}
+            eyebrow="Invalid invite"
+            chipClassName="bg-red-200 text-red-950"
+            title={
+                <>
+                    Invite link
+                    <br />
+                    <span className="text-destructive">is incomplete</span>
+                </>
+            }
+            description="We couldn't find an invitation code in this link. Please check the invitation URL or ask the workspace administrator to send you a new invite."
+        />
+    );
 }
