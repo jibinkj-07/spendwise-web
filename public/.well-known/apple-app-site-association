@@ -2,15 +2,11 @@
   "applinks": {
     "details": [
       {
-        "appIDs": [
-          "W875Z5BRMA.com.zyntra.spendwise"
-        ],
+        "appIDs": ["W875Z5BRMA.com.zyntra.spendwise"],
         "components": [
-          {
-            "/": "/invite*"
-            "/": "/open/*"
-            "/": "/reset-password*"
-          },
+          { "/": "/invite*" },
+          { "/": "/open" },
+          { "/": "/reset-password*" }
         ]
       }
     ]
