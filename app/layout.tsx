@@ -13,11 +13,25 @@ const googleSans = Google_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(AppUtil.baseUrl),
   title: {
     default: `${AppUtil.appName} - ${AppUtil.tagline}`,
     template: `%s | ${AppUtil.appName}`,
   },
   description: AppUtil.description,
+  openGraph: {
+    title: `${AppUtil.appName} - ${AppUtil.tagline}`,
+    description: AppUtil.description,
+    url: "/",
+    siteName: "SpendWise",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${AppUtil.appName} - ${AppUtil.tagline}`,
+    description: AppUtil.description,
+  },
+
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
