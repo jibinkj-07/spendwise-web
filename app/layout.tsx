@@ -4,6 +4,13 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { AppUtil } from "@/lib/app_util";
 
+const ogImage = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "SpendWise app showing balance and budget screens",
+};
+
 const googleSans = Google_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -25,11 +32,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "SpendWise",
     type: "website",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${AppUtil.appName} - ${AppUtil.tagline}`,
     description: AppUtil.description,
+    images: [ogImage.url],
   },
 
   icons: {
