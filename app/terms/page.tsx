@@ -71,15 +71,18 @@ const sections: LegalSection[] = [
       <>
         <P>
           {app} lets you create workspaces and share them with other people.
-          Each member has one of three roles:
+          Each member has one of these roles:
         </P>
         <List>
           <li>
-            <strong>Admin</strong> can manage everything in the workspace,
-            including members, roles, invite links and its expenses.
+            <strong>Owner</strong> created the workspace and controls it.
           </li>
           <li>
-            <strong>Editor</strong> can add and edit expenses.
+            <strong>Admin</strong> can manage members, roles, invite links and
+            entries.
+          </li>
+          <li>
+            <strong>Member</strong> can record income and expenses.
           </li>
           <li>
             <strong>Viewer</strong> can see the workspace but not change it.
@@ -87,9 +90,14 @@ const sections: LegalSection[] = [
         </List>
         <P>
           Anyone who opens a valid invite link can join with the role set on
-          that link, so only share links with people you trust. Admins are
-          responsible for the members they invite and for the roles they assign,
-          and can remove members or links at any time.
+          that link, so only share links with people you trust. Owners and
+          Admins are responsible for the people they invite. There are limits on
+          how many workspaces you can join and how many members a workspace can
+          have.
+        </P>
+        <P>
+          If the Owner deletes their account, the workspaces they own are
+          deleted for every member. Export anything you need to keep.
         </P>
         <Note>
           Everything you add to a shared workspace is visible to its other
@@ -184,8 +192,9 @@ const sections: LegalSection[] = [
       <P>
         {app} is a tool for recording and organising spending. It does not
         provide financial, tax, accounting or legal advice. Totals and summaries
-        are only as accurate as the information entered, so please check
-        anything important before relying on it.
+        are only as accurate as the information entered, and unusual-spending
+        alerts may miss things or flag normal spending. Check anything important
+        before relying on it.
       </P>
     ),
   },
@@ -195,9 +204,10 @@ const sections: LegalSection[] = [
     content: (
       <P>
         The Service relies on providers such as Google and Apple (sign-in),
-        Supabase (data storage) and PowerSync (syncing). Their own terms apply
-        to your use of their services, and we are not responsible for outages or
-        changes outside our control.
+        Supabase (data storage), PowerSync (syncing), Google Firebase (crash
+        reports and notifications) and Cloudflare (security checks). Their own
+        terms apply to your use of their services, and we are not responsible
+        for outages or changes outside our control.
       </P>
     ),
   },
@@ -226,7 +236,9 @@ const sections: LegalSection[] = [
       <>
         <P>
           You can stop using {app} and delete your account at any time from the
-          app’s settings or by contacting us. See the{" "}
+          app or by contacting us (see{" "}
+          <TextLink href="/delete-account">Delete your account</TextLink>). See
+          the{" "}
           <TextLink href="/privacy#retention-and-deletion">
             Privacy Policy
           </TextLink>{" "}

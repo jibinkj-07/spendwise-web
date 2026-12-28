@@ -104,7 +104,7 @@ export default function Features() {
               >
                 <div className={"flex gap-2 items-center font-bold"}>
                   <Pencil className={"size-4 shrink-0"} />
-                  Editor
+                  Member
                 </div>
                 Add and edit
               </div>

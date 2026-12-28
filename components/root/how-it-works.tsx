@@ -1,5 +1,5 @@
 import React from "react";
-import {cn} from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const steps = [
   {
@@ -8,7 +8,7 @@ const steps = [
   },
   {
     title: "Invite your people",
-    description: "Send a link and choose Admin, Editor or Viewer.",
+    description: "Send a link and choose Admin, Member or Viewer.",
   },
   {
     title: "Track together",
@@ -53,13 +53,17 @@ type TileProps = {
 };
 function Tile({ title, description, step }: TileProps) {
   return (
-    <div className={cn("p-6 flex flex-col justify-center gap-2 bg-muted",
-       step === 1&& "rounded-t-4xl rounded-b-sm md:rounded-l-4xl md:rounded-r-sm",
-       step === 2&& "rounded-sm",
-       step === 3&& "rounded-b-4xl rounded-t-sm md:rounded-r-4xl md:rounded-l-sm",
-
-        )}>
-        <p className={"text-5xl mb-3 text-muted-foreground"}>{step}</p>
+    <div
+      className={cn(
+        "p-6 flex flex-col justify-center gap-2 bg-muted",
+        step === 1 &&
+          "rounded-t-4xl rounded-b-sm md:rounded-l-4xl md:rounded-r-sm",
+        step === 2 && "rounded-sm",
+        step === 3 &&
+          "rounded-b-4xl rounded-t-sm md:rounded-r-4xl md:rounded-l-sm",
+      )}
+    >
+      <p className={"text-5xl mb-3 text-muted-foreground"}>{step}</p>
       <h2 className={"text-2xl font-medium"}>{title}</h2>
       <p>{description}</p>
     </div>

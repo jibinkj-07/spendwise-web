@@ -1,4 +1,3 @@
-
 export type FaqCategoryId =
   | "getting-started"
   | "workspaces"
@@ -46,13 +45,13 @@ export const faqs: Faq[] = [
     category: "workspaces",
     question: "What is a workspace?",
     answer:
-      "A workspace is a shared space for expenses, such as your home, a trip or a side project. Everyone in it sees the same expenses, updated as they happen. One account can have as many workspaces as you need and you can switch between them from the workspace switcher.",
+      "A workspace is a shared space for expenses, such as your home, a trip or a side project. Everyone in it sees the same expenses, updated as they happen. You can use more than one workspace, up to the limit shown in the app, and switch between them from the workspace switcher.",
   },
   {
     category: "workspaces",
     question: "How do I invite someone to my workspace?",
     answer:
-      "Open your workspace, create an invite link, choose the role the new person should get (Admin, Editor or Viewer), and send the link by any messaging app. When they open it, they can join with that role.",
+      "Open your workspace, create an invite link, choose the role the new person should get (Admin, Member or Viewer), and send the link by any messaging app. When they open it, they can join with that role.",
   },
   {
     category: "workspaces",
@@ -72,7 +71,7 @@ export const faqs: Faq[] = [
     category: "roles",
     question: "What can each role do?",
     answer:
-      "Admins manage everything, including members, roles and invite links. Editors can add and edit expenses. Viewers can see the workspace but can't change anything.",
+      "The Owner and Admins manage members, roles and invite links. Members can record income and expenses. Viewers can see the workspace but can't change anything.",
   },
   {
     category: "roles",
@@ -84,7 +83,7 @@ export const faqs: Faq[] = [
     category: "roles",
     question: "Why can't I edit or add expenses?",
     answer:
-      "You are probably a Viewer in that workspace. Ask an Admin to change your role to Editor.",
+      "You are probably a Viewer in that workspace. Ask an Admin to change your role to Member.",
   },
 
   // Account
@@ -102,7 +101,8 @@ export const faqs: Faq[] = [
   },
   {
     category: "account",
-    question: "I used Sign in with Apple and hid my email. How do I find my account?",
+    question:
+      "I used Sign in with Apple and hid my email. How do I find my account?",
     answer:
       "Apple gives us a private relay address instead of your real email. Always sign in with Apple again to reach the same account. If you need help, contact us from the email linked to your Apple ID and tell us your workspace names.",
   },
@@ -110,7 +110,7 @@ export const faqs: Faq[] = [
     category: "account",
     question: "How do I delete my account?",
     answer:
-      "You can delete your account from the app's settings. If you can't, email us and we'll do it for you. Deleting your account removes your profile and personal workspaces. Expenses you added to shared workspaces may remain there without your profile details.",
+      "You can delete your account from the app's settings. If you can't, email us and we'll do it for you. Deleting your account removes your profile and the workspaces you own, for every member. Entries you added to other people's workspaces stay there without your profile details.",
   },
 
   // Sync & offline
@@ -187,7 +187,7 @@ export const faqCategories: FaqCategory[] = [
   {
     id: "roles",
     title: "Roles & permissions",
-    blurb: "Admin, Editor, Viewer",
+    blurb: "Admin, Member, Viewer",
     className: "bg-[#ffe1b8] text-[#441606]",
     iconName: "UserShield",
   },
@@ -213,4 +213,3 @@ export const faqCategories: FaqCategory[] = [
     iconName: "Lock",
   },
 ];
-

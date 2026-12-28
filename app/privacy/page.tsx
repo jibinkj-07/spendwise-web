@@ -51,46 +51,68 @@ const sections: LegalSection[] = [
         <Sub>Account information</Sub>
         <List>
           <li>
-            Your <strong>email address</strong>, whichever sign-in method you
-            choose.
+            An account identifier that we create for you, your display name, and
+            your <strong>email address</strong> where you provide one or sign in
+            with a provider that shares it.
           </li>
           <li>
             If you sign in with <strong>Google</strong> or{" "}
             <strong>Apple</strong>: your name, email address and profile photo
             where the provider shares them, plus an identifier that links your
             account to that provider. With Apple you may choose to hide your
-            email, in which case we only receive Apple’s private relay address.
+            email, in which case we receive Apple’s private relay address.
           </li>
           <li>
-            If you sign in with email and a password, the password is stored
-            only as a secure hash. We never receive your Google or Apple
-            password.
+            If you use a password, it is stored only as a secure hash. We never
+            receive your Google or Apple password.
           </li>
         </List>
 
         <Sub>Content you create</Sub>
         <List>
           <li>
-            Expenses (amount, date, category, description and any notes you
-            add), categories, and workspace names.
+            Income and expense entries (amount, date, category, merchant or
+            title, and notes), categories, budgets and recurring rules.
           </li>
           <li>
-            Workspace membership: who belongs to a workspace, their role (Admin,
-            Editor or Viewer), and the invite links you create.
+            Statements and exports made from those entries. Statements, which
+            can be created on request or monthly, are stored with your
+            workspace.
+          </li>
+          <li>
+            Workspace details (name, currency, country and time zone),
+            membership, roles and the invite links you create.
+          </li>
+          <li>Anything you send us when you give feedback or ask for help.</li>
+        </List>
+
+        <Sub>Device and technical information</Sub>
+        <List>
+          <li>
+            <strong>Crash reports:</strong> error details, device model,
+            operating system, app version and an installation identifier.
+          </li>
+          <li>
+            <strong>Push notifications:</strong> a device or installation
+            identifier and your platform, so messages reach your device. We also
+            keep your notification settings and history.
+          </li>
+          <li>
+            <strong>Server logs:</strong> IP address, device or browser type and
+            timestamps, used to run the service, prevent abuse and fix bugs.
+          </li>
+          <li>
+            <strong>Security checks:</strong> to block automated abuse, we may
+            use Cloudflare Turnstile, which processes technical signals such as
+            your IP address and device or browser details.
           </li>
         </List>
 
-        <Sub>Technical information</Sub>
-        <P>
-          Like most online services, our infrastructure records standard logs
-          such as IP address, app version, device type and timestamps. We use
-          these to keep the service running, prevent abuse and fix bugs.
-        </P>
-
         <Note>
           {app} does not ask for your bank logins, card numbers, contacts or
-          precise location, and it does not connect to your bank accounts.
-          Expenses are the ones you enter yourself.
+          precise location, and it does not connect to your bank accounts. If
+          you turn on app lock, your fingerprint or face is checked by your
+          device; we never receive it.
         </Note>
       </>
     ),
@@ -103,9 +125,14 @@ const sections: LegalSection[] = [
         <List>
           <li>To create your account and sign you in securely.</li>
           <li>
-            To store your expenses, keep them in sync across your devices, and
+            To store your entries, keep them in sync across your devices, and
             show them to the people you share a workspace with.
           </li>
+          <li>
+            To calculate budgets, summaries and statements, and to point out
+            unusual spending. Unusual-spending checks run on your device.
+          </li>
+          <li>To send notifications, and to find and fix crashes.</li>
           <li>
             To enforce workspace roles and process invite links you send or
             accept.
@@ -141,14 +168,15 @@ const sections: LegalSection[] = [
             they use in the app.
           </li>
           <li>
-            Roles control what members can do: <strong>Admins</strong> manage
-            everything, <strong>Editors</strong> add and edit expenses, and{" "}
+            Roles control what members can do: the <strong>Owner</strong> and{" "}
+            <strong>Admins</strong> manage the workspace,{" "}
+            <strong>Members</strong> record entries, and{" "}
             <strong>Viewers</strong> can only look.
           </li>
           <li>
-            Anyone who has an invite link can join with the role it was created
-            for, so share links only with people you trust and remove links you
-            no longer need.
+            Anyone who has a valid invite link can join with the role it was
+            created for, until it expires or reaches its use limit. Share links
+            only with people you trust.
           </li>
           <li>
             Expenses you add belong to the workspace. If you leave, they stay
@@ -228,10 +256,17 @@ const sections: LegalSection[] = [
             Syncing data between your device and the cloud
           </InfoRow>
           <InfoRow title="Google">
-            Sign in with Google; Google Play distribution
+            Sign in with Google; Google Play; Firebase crash reports and push
+            notifications
+          </InfoRow>
+          <InfoRow title="Cloudflare">
+            Security checks against automated abuse
+          </InfoRow>
+          <InfoRow title="Email delivery provider">
+            Sending sign-up codes and password emails
           </InfoRow>
           <InfoRow title="Apple">
-            Sign in with Apple; App Store distribution
+            Sign in with Apple; App Store; delivering notifications on iOS
           </InfoRow>
           <InfoRow title="Vercel">Hosting for this website</InfoRow>
         </div>
@@ -248,7 +283,7 @@ const sections: LegalSection[] = [
           not share it with advertisers. We may disclose information only:
         </P>
         <List>
-          <li>to the service providers listed above, under contract;</li>
+          <li>to the service providers listed above, to run the service;</li>
           <li>to other members of workspaces you choose to join;</li>
           <li>
             when required by law, or to protect the rights, safety and security
@@ -268,15 +303,26 @@ const sections: LegalSection[] = [
     content: (
       <>
         <P>
-          We keep your information for as long as your account is active. You
-          can delete your account from the app’s settings or by emailing{" "}
-          <SupportEmail />.
+          We keep your information for as long as your account exists. You can
+          delete it in the app or ask us to. See{" "}
+          <TextLink href="/delete-account">Delete your account</TextLink>.
         </P>
+        <P>When an account is deleted:</P>
+        <List>
+          <li>
+            your profile, sign-in details, notification data and the workspaces
+            you own are deleted, including entries other members added to those
+            workspaces;
+          </li>
+          <li>
+            entries you added to workspaces owned by someone else stay there,
+            without your profile details.
+          </li>
+        </List>
         <P>
-          When an account is deleted we remove your profile and personal
-          workspaces. Expenses you added to workspaces shared with others may be
-          kept in those workspaces without your profile details. Backups and
-          logs are cleared on a rolling schedule, normally within 30 days.
+          Copies in backups and logs are removed on our providers’ rolling
+          schedules. Google keeps crash reports for 90 days. We may keep limited
+          information longer where the law requires it.
         </P>
       </>
     ),
@@ -404,8 +450,8 @@ function SummaryCards() {
             "md:rounded-l-4xl md:rounded-r-sm",
           )}
         >
-          Your email, sign-in details and the expenses and workspaces you
-          create. Nothing from your bank.
+          Your account details, what you record, and basic device and crash
+          information. Nothing from your bank.
         </SummaryCard>
 
         <SummaryCard
@@ -413,8 +459,8 @@ function SummaryCards() {
           title="What we never do"
           className={cn("bg-violet-200 text-violet-950", "rounded-sm")}
         >
-          We don’t sell your data, show ads, or use your spending to profile
-          you.
+          We don’t sell your data, show ads, or build advertising profiles from
+          your spending.
         </SummaryCard>
 
         <SummaryCard

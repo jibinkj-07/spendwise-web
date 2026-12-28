@@ -33,6 +33,12 @@ export default function Footer() {
           <Link href={"/terms"} className={"text-sm hover:text-primary"}>
             Terms & Conditions
           </Link>
+          <Link
+            href={"/delete-account"}
+            className={"text-sm hover:text-primary"}
+          >
+            Delete account
+          </Link>
         </div>
       </div>
 
